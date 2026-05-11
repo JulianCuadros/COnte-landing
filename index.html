@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conté - IA Conversacional para tu Clínica Dental</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #378ADD;
+            --primary-dark: #2563a8;
+            --primary-light: #5BA3E8;
+            --secondary: #1D9E75;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .logo span {
+            animation: fadeInDown 0.6s ease-out 0.1s both;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            margin-left: 2rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .cta-header {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            animation: fadeInDown 0.6s ease-out 0.2s both;
+        }
+
+        .cta-header:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(55, 138, 221, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(55, 138, 221, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(55, 138, 221, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--bg-light);
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0s; }
+        .feature-card:nth-child(2) { animation-delay: 0.1s; }
+        .feature-card:nth-child(3) { animation-delay: 0.2s; }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(55, 138, 221, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 450px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(55, 138, 221, 0.15);
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .pricing-card .currency {
+            font-size: 1.2rem;
+            vertical-align: super;
+        }
+
+        .pricing-card .period {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-features li {
+            list-style: none;
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-section .btn {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta-section .btn:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        footer a:hover {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 4rem 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="6" width="24" height="18" rx="3" fill="#378ADD"/>
+                    <polygon points="10,24 8,28 12,24" fill="#378ADD"/>
+                    <path d="M16 12C16 12 16 15 16 16M20 12C20 12 20 15 20 16M24 12C24 12 24 15 24 16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="16" cy="18" r="1.5" fill="white" opacity="0.8"/>
+                    <circle cx="20" cy="18" r="1.5" fill="white" opacity="0.5"/>
+                </svg>
+                <span>Conté</span>
+            </a>
+            <nav>
+                <a href="#features">Características</a>
+                <a href="#pricing">Precios</a>
+                <a href="#contact">Contacto</a>
+            </nav>
+            <a href="https://wa.me/573118818395" class="cta-header">Demo Gratis</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tu clínica <span class="highlight">contesta</span> WhatsApp<br>24/7 con IA</h1>
+            <p>Conté responde automáticamente a tus pacientes. Citas agendadas, dudas resueltas, eficiencia garantizada.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/573118818395" class="btn btn-primary">Solicitar Demo</a>
+                <a href="#features" class="btn btn-secondary">Conocer Más</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <svg width="100%" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="phoneGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#378ADD;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#2563a8;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Phone frame -->
+                <rect x="25" y="20" width="250" height="360" rx="30" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+                <rect x="35" y="35" width="230" height="330" rx="20" fill="url(#phoneGradient)"/>
+                <!-- Chat bubbles -->
+                <g>
+                    <!-- Message 1 (incoming) -->
+                    <rect x="40" y="60" width="150" height="40" rx="15" fill="rgba(255,255,255,0.2)"/>
+                    <text x="50" y="87" font-family="sans-serif" font-size="12" fill="white">¿Qué horario tienen?</text>
+                    
+                    <!-- Message 2 (outgoing - bot) -->
+                    <rect x="100" y="120" width="165" height="50" rx="15" fill="rgba(255,255,255,0.9)"/>
+                    <text x="110" y="142" font-family="sans-serif" font-size="12" fill="#378ADD" font-weight="bold">Abierto Lun-Vie</text>
+                    <text x="110" y="160" font-family="sans-serif" font-size="11" fill="#666">8am-6pm • Dominios cerrado</text>
+                    
+                    <!-- Message 3 (incoming) -->
+                    <rect x="40" y="190" width="160" height="40" rx="15" fill="rgba(255,255,255,0.2)"/>
+                    <text x="50" y="217" font-family="sans-serif" font-size="12" fill="white">¿Puedo agendar cita?</text>
+                    
+                    <!-- Message 4 (outgoing - bot) -->
+                    <rect x="90" y="250" width="175" height="60" rx="15" fill="rgba(255,255,255,0.9)"/>
+                    <text x="100" y="272" font-family="sans-serif" font-size="12" fill="#378ADD" font-weight="bold">¡Por supuesto!</text>
+                    <text x="100" y="295" font-family="sans-serif" font-size="11" fill="#666">Disponible Mié 10am</text>
+                    <text x="100" y="305" font-family="sans-serif" font-size="11" fill="#666">¿Te confirmo la cita?</text>
+                </g>
+                <!-- Typing indicator -->
+                <circle cx="50" cy="325" r="4" fill="white" opacity="0.7"/>
+                <circle cx="70" cy="325" r="4" fill="white" opacity="0.5"/>
+                <circle cx="90" cy="325" r="4" fill="white" opacity="0.3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>¿Por qué Conté?</h2>
+                <p>Recupera citas perdidas, atiende 24/7, mejora la experiencia de tu paciente</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Responde Automáticamente</h3>
+                    <p>Conté contesta dudas de tus pacientes al instante. Sin esperas, sin estrés.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Agenda Citas Inteligentemente</h3>
+                    <p>Los pacientes agendaban citas directamente por WhatsApp. Cero papeleo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Funciona 24/7</h3>
+                    <p>Tu clínica responde incluso cuando cierras. Nunca pierdas un paciente por no contestar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Ve Todas las Citas</h3>
+                    <p>Google Sheets integrado. Mira quién se agendar en tiempo real.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fácil de Usar</h3>
+                    <p>Sin complicaciones. En 10 minutos está funcionando en tu clínica.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>ROI Garantizado</h3>
+                    <p>30 días de dinero de vuelta si no recupera su costo en citas nuevas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <h2>Inversión Simple</h2>
+            <p>Un precio, todos los beneficios. Sin sorpresas.</p>
+        </div>
+        <div class="pricing-card">
+            <h3>Plan Estándar</h3>
+            <div class="price">
+                <span class="currency">$</span>349.000
+            </div>
+            <p class="period">COP / mes</p>
+            <ul class="pricing-features">
+                <li>Respuestas automáticas 24/7</li>
+                <li>Agendamiento de citas</li>
+                <li>Integración Google Sheets</li>
+                <li>WhatsApp Cloud API oficial</li>
+                <li>Soporte por email</li>
+                <li>Garantía 30 días</li>
+            </ul>
+            <a href="https://wa.me/573118818395?text=Hola%20Conté,%20quiero%20una%20demo" class="btn btn-primary">Solicitar Demo Gratis</a>
+            <p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.85rem;">Sin setup • Mes a mes • Sin permanencia</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Listo para recuperar citas perdidas?</h2>
+        <p>Conté es gratis por 30 días. Si no te convence, devolución total.</p>
+        <a href="https://wa.me/573118818395" class="btn btn-primary">Solicitar Demo Ahora</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Conté. Construido para clínicas que crecen.</p>
+        <div>
+            <a href="https://wa.me/573118818395">WhatsApp</a> • 
+            <a href="mailto:julian@conte.com">Email</a> • 
+            <a href="#">Términos</a>
+        </div>
+    </footer>
+</body>
+</html>
